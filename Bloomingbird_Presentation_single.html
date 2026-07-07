@@ -790,6 +790,35 @@ html{scroll-behavior:auto}
 #hint{opacity:1!important}
 #quickCta{opacity:1!important}
 #typed{display:none}
+
+/* ===== Motion diversification: role-based ENTRANCE variety (auto reveal, not hover) ===== */
+@keyframes labelIn{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:none}}
+@keyframes headIn{from{opacity:0;transform:translateY(16px) scale(.985);filter:blur(7px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes bodyIn{from{opacity:0;transform:translateY(14px);filter:blur(4px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes quoteIn{from{opacity:0;transform:scale(.965);filter:blur(3px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes ciIn{from{opacity:0;transform:translateY(18px);filter:blur(4px)}to{opacity:1;transform:none;filter:blur(0)}}
+/* eyebrows slide in from the left */
+.s-label,.s3-label,.s-label-s7,.n-label,.c-label,.wcenter-label,.why-title,.s5-slabel{animation-name:labelIn!important}
+/* serif headings settle with a soft blur+scale */
+.s2-heading,.s3-title,.s4-quote,.s-title,.s-title-s7,.n-title,.n-sub,.c-sub,.belief,.wcenter-title,#s6 h2{animation-name:headIn!important}
+/* body copy blur-rises */
+#s1 .sub,.s2-body,.s3-body,.s3-found,.why-desc,.n-body,.s4-block-label,.s4-block-title,.s4-block-body,.s4-val-title,.s4-val-item-name,.s4-val-item-desc,.met-label,.s5-sdesc,.tm2-name,.tm2-role,.wcenter-hint{animation-name:bodyIn!important}
+/* pull-quotes gently zoom in */
+.s2-pull,.s3-pull,.s5-caption,.c-footer-line{animation-name:quoteIn!important}
+/* split-slide spatial variety: belief text enters laterally to match its panel */
+#s2 .s2-body{animation-name:fadeLeft!important}
+/* contact rows cascade in one-by-one (were a single static block) */
+#s12 .ci{animation-name:ciIn!important;animation-duration:.6s!important;animation-timing-function:cubic-bezier(.16,1,.3,1)!important}
+#s12 .ci:nth-child(1){animation-delay:1s!important}
+#s12 .ci:nth-child(2){animation-delay:1.12s!important}
+#s12 .ci:nth-child(3){animation-delay:1.24s!important}
+#s12 .ci:nth-child(4){animation-delay:1.36s!important}
+/* team watermark numbers develop in as each card opens (were frozen) */
+#s11 .tm2-num{opacity:0;animation:fadeIn .9s .45s forwards}
+/* motion-sensitive users: flatten every diversified reveal to a calm opacity fade */
+@media (prefers-reduced-motion:reduce){
+ .s-label,.s3-label,.s-label-s7,.n-label,.c-label,.wcenter-label,.why-title,.s5-slabel,.s2-heading,.s3-title,.s4-quote,.s-title,.s-title-s7,.n-title,.n-sub,.c-sub,.belief,.wcenter-title,#s6 h2,#s1 .sub,.s2-body,.s3-body,.s3-found,.why-desc,.n-body,.s4-block-label,.s4-block-title,.s4-block-body,.s4-val-title,.s4-val-item-name,.s4-val-item-desc,.met-label,.s5-sdesc,.tm2-name,.tm2-role,.wcenter-hint,.s2-pull,.s3-pull,.s5-caption,.c-footer-line,#s12 .ci,#s11 .tm2-num{animation-name:fadeIn!important;transform:none!important;filter:none!important}
+}
 </style></noscript>
 <div id="pbar"></div><div id="dots"></div>
 <div id="rail"><div id="railFill"></div></div>
@@ -918,9 +947,9 @@ html{scroll-behavior:auto}
   <div class="bgov" style="background:linear-gradient(to bottom,rgba(0,0,0,.88) 0%,rgba(0,0,0,.78) 35%,rgba(0,0,0,.4) 62%,rgba(0,0,0,.5) 100%)"></div>
   <canvas aria-hidden="true" class="pcanvas" id="c6"></canvas>
   <div class="content" style="position:absolute;z-index:10;inset:0;display:flex;flex-direction:column;justify-content:flex-start;padding:6% 7% 3%">
-    <div style="font-size:9px;letter-spacing:6px;color:var(--rg4);text-transform:uppercase;margin-bottom:12px;opacity:0;animation:fadeUp .6s .15s forwards">WHY DUBAI. WHY NOW.</div>
+    <div style="font-size:9px;letter-spacing:6px;color:var(--rg4);text-transform:uppercase;margin-bottom:12px;opacity:0;animation:labelIn .6s .15s forwards">WHY DUBAI. WHY NOW.</div>
     <h2 style="font-family:'EB Garamond',serif;font-size:clamp(30px,4vw,58px);font-weight:500;font-style:italic;color:var(--wh);margin-bottom:6px;opacity:0;animation:fadeUp .8s .3s forwards">The World's Most Ambitious<br>Investment Destination</h2>
-    <div style="font-size:10px;letter-spacing:2.5px;color:rgba(245,240,235,.55);text-transform:uppercase;margin-bottom:38px;opacity:0;animation:fadeUp .6s .5s forwards">DISCOVER WHY INVESTORS CHOOSE DUBAI</div>
+    <div style="font-size:10px;letter-spacing:2.5px;color:rgba(245,240,235,.55);text-transform:uppercase;margin-bottom:38px;opacity:0;animation:bodyIn .6s .5s forwards">DISCOVER WHY INVESTORS CHOOSE DUBAI</div>
     <div class="why-grid" id="why-grid" style="display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:1px;background:rgba(201,149,108,.12);flex:1">
       <div class="why-card" data-d="0"><svg class="why-icon" viewBox="0 0 26 26" fill="none"><circle cx="8" cy="8" r="3.4"/><circle cx="18" cy="18" r="3.4"/><line x1="19" y1="7" x2="7" y2="19"/></svg><div class="why-title">0% Income Tax</div><div class="why-desc">Tax-efficient ownership with no personal income tax on property investments anywhere in Dubai.</div></div>
       <div class="why-card" data-d="1"><svg class="why-icon" viewBox="0 0 26 26" fill="none"><circle cx="13" cy="13" r="9.5"/><ellipse cx="13" cy="13" rx="3.6" ry="9.5"/><line x1="3.5" y1="13" x2="22.5" y2="13"/></svg><div class="why-title">200+ Nationalities</div><div class="why-desc">A truly global city with world-class infrastructure, a diverse community, and unmatched connectivity.</div></div>
@@ -1008,9 +1037,9 @@ html{scroll-behavior:auto}
   <div class="bgov" style="background:linear-gradient(to bottom,rgba(0,0,0,.85) 0%,rgba(0,0,0,.68) 50%,rgba(0,0,0,.88) 100%)"></div>
   <canvas aria-hidden="true" class="pcanvas" id="c9"></canvas>
   <div class="content" style="position:absolute;z-index:10;inset:0;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;text-align:center;padding:6% 8% 4%">
-    <div style="font-size:9px;letter-spacing:6px;color:var(--rg4);text-transform:uppercase;margin-bottom:12px;opacity:0;animation:fadeUp .6s .2s forwards">TRACK RECORD</div>
+    <div style="font-size:9px;letter-spacing:6px;color:var(--rg4);text-transform:uppercase;margin-bottom:12px;opacity:0;animation:labelIn .6s .2s forwards">TRACK RECORD</div>
     <h2 id="milestonesTitle" style="font-family:'EB Garamond',serif;font-size:clamp(34px,4.5vw,64px);font-weight:500;font-style:italic;color:var(--wh);margin-bottom:8px;overflow:hidden">Our Milestones</h2>
-    <div style="font-size:12px;color:rgba(245,240,235,.55);letter-spacing:1px;margin-bottom:38px;opacity:0;animation:fadeUp .6s .5s forwards">Numbers that reflect the trust our clients place in Bloomingbird.</div>
+    <div style="font-size:12px;color:rgba(245,240,235,.55);letter-spacing:1px;margin-bottom:38px;opacity:0;animation:bodyIn .6s .5s forwards">Numbers that reflect the trust our clients place in Bloomingbird.</div>
     <div class="met-grid" id="metrics" style="display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,1fr);gap:2px;background:rgba(201,149,108,.1);width:100%;max-width:1000px;margin-bottom:32px">
       <div class="met"><div class="met-num">AED 1B+</div><div class="met-label">Sales Facilitated</div></div>
       <div class="met"><div class="met-num">500+</div><div class="met-label">Properties Sold</div></div>
@@ -1057,7 +1086,7 @@ html{scroll-behavior:auto}
   <div class="bgov" style="background:linear-gradient(135deg,rgba(0,0,0,.94),rgba(8,8,8,.88))"></div>
   <canvas aria-hidden="true" class="pcanvas" id="c11"></canvas>
   <div class="content">
-    <div class="s-label" style="opacity:1;animation:none">THE PEOPLE</div>
+    <div class="s-label">THE PEOPLE</div>
     <h2 class="s-title">Our Team</h2>
     <div class="belief">Behind Every Recommendation Is A Relationship.</div>
     <div class="team-strip">
