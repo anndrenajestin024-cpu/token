@@ -41,6 +41,14 @@
 :root{--rg3:#C9956C;--rg4:#D4A574;--rg5:#E8C4A0;--wh:#F5F0EB;--mu:#5A5050;}
 img{opacity:0;transition:opacity .5s ease}
 img.img-loaded{opacity:1}
+/* make-interfaces-feel-better #11: hairline outline on photographic images */
+#s2 .s2-right img,#s10 .f-photo-col img,.tm2-photo img{outline:1px solid rgba(255,255,255,.1);outline-offset:-1px}
+/* make-interfaces-feel-better #10: balanced headings, tidy body wrapping */
+h1,h2,.s4-quote,.s2-pull,.s3-pull,.s5-caption,.f-quote,.n-title{text-wrap:balance}
+.s2-body,.s3-body,.f-body,.why-desc,.wpanel-desc,.s5-sdesc,.n-body,.met-label{text-wrap:pretty}
+/* high-end-visual-design 3A (Editorial Luxury): fixed film-grain, physical paper feel */
+#grain{position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:120px 120px}
+
 html{scroll-behavior:smooth}
 html,body{width:100%;background:#000;overflow-x:hidden;font-family:'Josefin Sans',sans-serif;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 #s2 .s2-left,#s10 .f-text-col,#s4 .content,.why-grid,#s8net .n-logos,#s9 .content,#s11 .content{scrollbar-width:none;-ms-overflow-style:none}
@@ -74,6 +82,8 @@ html,body{width:100%;background:#000;overflow-x:hidden;font-family:'Josefin Sans
      100    persistent chrome (dots, nav arrows, hint, quickCta)
      200    progress bar (must never be covered by anything) */
 .dot:focus-visible,.tm2:focus-visible,.nb:focus-visible,.wseg:focus-visible,#quickCta:focus-visible{outline:2px solid var(--rg4);outline-offset:3px}
+/* make-interfaces-feel-better #12: scale-on-press for team cards */
+.tm2:active{scale:.98}
 #pbar{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,#8B4513,#C9956C,#E8C4A0);transition:width .7s cubic-bezier(.16,1,.3,1);z-index:200;box-shadow:0 0 14px rgba(201,149,108,.7)}
 #dots{position:fixed;right:28px;top:50%;transform:translateY(-50%);z-index:100;display:flex;flex-direction:column;gap:10px}
 #rail{position:fixed;right:40px;top:8%;bottom:8%;width:1px;z-index:99;background:rgba(212,165,116,.08);pointer-events:none}
@@ -83,7 +93,7 @@ html,body{width:100%;background:#000;overflow-x:hidden;font-family:'Josefin Sans
 @media (max-width:760px){#railLabel,#rail{display:none}}
 @media (max-height:750px){#railLabel,#rail{display:none}}
 .dot{width:5px;height:5px;border-radius:50%;border:1px solid rgba(201,149,108,.4);background:transparent;cursor:pointer;transition-property:width,height,background,border-color,box-shadow,scale;transition-duration:.35s;transition-timing-function:ease;position:relative}
-.dot::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:26px;height:14px}
+.dot::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:16px}
 .dot:active{scale:.96;transition-duration:.15s}
 .dot.active{width:16px;height:5px;border-radius:3px;background:var(--rg4);border-color:var(--rg4);box-shadow:0 0 10px rgba(201,149,108,.7)}
 #nav{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);z-index:100;display:flex;align-items:center;gap:16px}
@@ -452,7 +462,7 @@ html,body{width:100%;background:#000;overflow-x:hidden;font-family:'Josefin Sans
 
 /* 5-column team strip */
 
-.tm2{flex:1;position:relative;overflow:hidden;cursor:pointer;opacity:1;clip-path:circle(0% at 50% 50%);transition:flex .42s cubic-bezier(.34,1.56,.64,1);perspective:1600px}
+.tm2{flex:1;position:relative;overflow:hidden;cursor:pointer;opacity:1;clip-path:circle(0% at 50% 50%);transition:flex .42s cubic-bezier(.34,1.56,.64,1),scale .15s ease;perspective:1600px}
 .tm2.vis{animation:irisIn .85s cubic-bezier(.22,1,.36,1) forwards}
 @keyframes irisIn{to{clip-path:circle(150% at 50% 50%)}}
 .tm2:hover{flex:1.6;transition:flex .5s cubic-bezier(.16,1,.3,1)}
@@ -586,8 +596,8 @@ html,body{width:100%;background:#000;overflow-x:hidden;font-family:'Josefin Sans
 #s7 .wcenter-label{font-size:9px;letter-spacing:4px;color:var(--rg4);text-transform:uppercase;margin-bottom:8px;opacity:0;animation:fadeUp .5s .7s forwards}
 #s7 .wcenter-title{font-family:'EB Garamond',serif;font-style:italic;font-weight:500;font-size:clamp(18px,2.4vw,30px);color:var(--wh);line-height:1.2;margin-bottom:10px;opacity:0;animation:fadeUp .5s .8s forwards}
 #s7 .wcenter-hint{font-size:9px;letter-spacing:1.5px;color:rgba(245,240,235,.55);text-transform:uppercase;opacity:0;animation:fadeUp .5s .9s forwards}
-#s7 .wpanel{position:absolute;inset:14%;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;transition:opacity .35s;padding:6%}
-#s7 .wpanel.active{opacity:1}
+#s7 .wpanel{position:absolute;inset:14%;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;filter:blur(5px);transition:opacity .35s,filter .35s;padding:6%}
+#s7 .wpanel.active{opacity:1;filter:blur(0)}
 #s7 .wpanel-name{font-size:clamp(13px,1.4vw,16px);font-weight:700;letter-spacing:2px;color:var(--rg5);text-transform:uppercase;margin-bottom:10px;transform:translateY(8px);transition:opacity .4s .05s,transform .4s .05s}
 #s7 .wpanel-desc{font-size:clamp(12.5px,1.2vw,15px);color:rgba(245,240,235,.7);line-height:1.6;transform:translateY(8px);transition:opacity .4s .12s,transform .4s .12s}
 #s7 .wpanel.active .wpanel-name,#s7 .wpanel.active .wpanel-desc{transform:translateY(0)}
@@ -794,6 +804,7 @@ html{scroll-behavior:auto}
 
 <div id="deck">
 <div id="spotlight"></div>
+<div id="grain" aria-hidden="true"></div>
 
 <!-- SLIDE 1 -->
 <div class="slide active" id="s1" role="region" aria-label="Company introduction">
